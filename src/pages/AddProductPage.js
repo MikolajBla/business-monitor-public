@@ -144,11 +144,7 @@ export function AddProductPage() {
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
               <Label>Nazwa Produktu *</Label>
-              <Input
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="np. Marshall Amp Keychain"
-              />
+              <Input value={name} onChange={(e) => setName(e.target.value)} />
             </div>
 
             <div className="space-y-2">
