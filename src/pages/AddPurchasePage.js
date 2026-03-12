@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
@@ -30,6 +31,7 @@ export function AddPurchasePage() {
   const [supplier, setSupplier] = useState("");
   const [invoiceFile, setInvoiceFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const queryClient = useQueryClient();
 
   const totalValue = purchaseCart.reduce(
     (sum, item) => sum + item.quantity * item.price,
@@ -61,6 +63,9 @@ export function AddPurchasePage() {
       });
 
       toast.success(`Dostawa zarejestrowana poprawnie! ID: #${newOrder.id}`);
+      queryClient.invalidateQueries({ queryKey: ["orders"] });
+      queryClient.invalidateQueries({ queryKey: ["dashboardKpis"] });
+      queryClient.invalidateQueries({ queryKey: ["products"] });
 
       clearCart();
       setSupplier("");

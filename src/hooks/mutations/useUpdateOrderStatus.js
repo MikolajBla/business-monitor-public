@@ -40,6 +40,7 @@ export function useUpdateOrderStatus() {
 
     onSuccess: (_, { newStatusName }) => {
       toast.success(`Przeniesiono do: ${newStatusName}`);
+      queryClient.invalidateQueries({ queryKey: ["products"] });
     },
   });
 }

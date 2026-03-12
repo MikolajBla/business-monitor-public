@@ -233,7 +233,7 @@ function AddOrderPage() {
                     <div className="space-y-3 mb-4 overflow-y-auto">
                       {cart.map((item) => (
                         <CartItem
-                          key={item.productId}
+                          key={item.cartItemId}
                           item={item}
                           updateItem={updateItem}
                           removeItem={removeItem}

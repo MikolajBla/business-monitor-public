@@ -21,7 +21,7 @@ export function CartItem({ item, updateItem, removeItem, getImgUrl }) {
               type="number"
               value={item.quantity}
               onChange={(e) =>
-                updateItem(item.productId, "quantity", e.target.value)
+                updateItem(item.cartItemId, "quantity", e.target.value)
               }
               className="w-16 h-7 text-xs"
               min="1"
@@ -30,7 +30,7 @@ export function CartItem({ item, updateItem, removeItem, getImgUrl }) {
               type="number"
               value={item.price}
               onChange={(e) =>
-                updateItem(item.productId, "price", e.target.value)
+                updateItem(item.cartItemId, "price", e.target.value)
               }
               className="w-20 h-7 text-xs"
               min="0"
@@ -40,7 +40,7 @@ export function CartItem({ item, updateItem, removeItem, getImgUrl }) {
         </div>
         <button
           type="button"
-          onClick={() => removeItem(item.productId)}
+          onClick={() => removeItem(item.cartItemId)}
           className="text-[#DC3545] hover:bg-red-50 p-1.5 rounded-full transition-colors"
         >
           <X className="w-4 h-4" />
@@ -65,7 +65,7 @@ export function CartItem({ item, updateItem, removeItem, getImgUrl }) {
               placeholder="Wpisz treść..."
               value={item.customizationText || ""}
               onChange={(e) =>
-                updateItem(item.productId, "customizationText", e.target.value)
+                updateItem(item.cartItemId, "customizationText", e.target.value)
               }
               className="h-8 text-sm bg-white"
             />
@@ -79,7 +79,7 @@ export function CartItem({ item, updateItem, removeItem, getImgUrl }) {
               type="file"
               onChange={(e) =>
                 updateItem(
-                  item.productId,
+                  item.cartItemId,
                   "customizationFile",
                   e.target.files[0],
                 )

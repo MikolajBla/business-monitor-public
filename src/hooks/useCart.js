@@ -45,14 +45,14 @@ export function useCart(storageKey = "app_cart", initialItems = []) {
     });
   };
 
-  const removeItem = (productId) => {
-    setCart((prev) => prev.filter((item) => item.productId !== productId));
+  const removeItem = (cartItemId) => {
+    setCart((prev) => prev.filter((item) => item.cartItemId !== cartItemId));
   };
 
-  const updateItem = (productId, key, value) => {
+  const updateItem = (cartItemId, key, value) => {
     setCart((prev) =>
       prev.map((item) =>
-        item.productId === productId ? { ...item, [key]: value } : item,
+        item.cartItemId === cartItemId ? { ...item, [key]: value } : item,
       ),
     );
   };

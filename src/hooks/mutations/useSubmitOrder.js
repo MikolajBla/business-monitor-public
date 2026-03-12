@@ -12,6 +12,7 @@ export function useSubmitOrder() {
       toast.success("Zamówienie zostało pomyślnie dodane!");
       queryClient.invalidateQueries({ queryKey: ["orders"] });
       queryClient.invalidateQueries({ queryKey: ["dashboardKpis"] });
+      queryClient.invalidateQueries({ queryKey: ["products"] });
     },
 
     onError: (error) => {
