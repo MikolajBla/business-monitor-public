@@ -11,6 +11,26 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
+  const handleGuestLogin = async () => {
+    try {
+      setIsLoading(true);
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: "quest@demo.pl",
+        password: "demo123",
+      });
+
+      if (error) throw error;
+
+      toast.success("Zalogowano jako Gość!");
+    } catch (error) {
+      console.error("Błąd logowania gościa:", error);
+      toast.error("Nie udało się zalogować na konto demo.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -84,6 +104,20 @@ function LoginPage() {
               "Zaloguj się"
             )}
           </Button>
+
+          <div className="mt-6 border-t border-gray-200 pt-6">
+            <p className="text-sm text-center text-gray-600 mb-4">
+              Jesteś tu tylko w celach rekrutacyjnych?
+            </p>
+            <button
+              type="button"
+              onClick={handleGuestLogin}
+              disabled={isLoading}
+              className="w-full flex justify-center py-2 px-4 border border-indigo-600 rounded-md shadow-sm text-sm font-medium text-indigo-600 bg-white hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors"
+            >
+              {isLoading ? "Logowanie..." : "Zaloguj jako Gość (Live Demo)"}
+            </button>
+          </div>
         </form>
       </div>
     </div>
